@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: behave-test-job
+
+spec:
+  template:
+    spec:
+      containers:
+      - name: behave-container
+        image: shan2711/5g-bdd-behave:v1
+        imagePullPolicy: Always
+
+      restartPolicy: Never
+
+  backoffLimit: 1
